@@ -74,6 +74,7 @@ mod nightly_session;
 mod print_preview;
 mod profile;
 mod profile_root;
+mod selection_menu;
 mod spelling;
 
 /// The menu bar (Silhouette Studio order plus Illustrator-grade items; docs/menu-map.md).
@@ -885,6 +886,7 @@ pub enum TopMenuAction {
         above: bool,
     },
     SelectInverse,
+    SelectMatching(selection_menu::SelectionMatch),
     SelectSameStyle,
     SelectSameLayer,
     ShowDesign,
@@ -4496,6 +4498,7 @@ impl StencilApp {
             TopMenuAction::SelectInverse => {
                 self.handle_edit_action(panels::EditAction::SelectInverse);
             }
+            TopMenuAction::SelectMatching(kind) => self.select_matching(kind),
             TopMenuAction::SelectSameStyle => {
                 let styles: Vec<CutStyle> = self
                     .selected_shapes
