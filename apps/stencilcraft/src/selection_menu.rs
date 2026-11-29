@@ -45,7 +45,7 @@ impl SelectionMatch {
                         &shape.production.line_color,
                         &reference.production.line_color,
                     ),
-                    Self::OpenPaths | Self::TextObjects => unreachable!(),
+                    Self::OpenPaths | Self::TextObjects => false,
                 }
             }
         }
@@ -162,7 +162,13 @@ mod tests {
             app.text_insert("Hi");
             app.end_text_session();
         }
-        let ids = app.engine.doc.layers[0].members.clone();
+        let ids: Vec<u64> = app
+            .engine
+            .doc
+            .shapes()
+            .filter(|shape| shape.text.is_some())
+            .map(|shape| shape.id)
+            .collect();
         assert_eq!(ids.len(), 3);
         app.engine
             .doc
