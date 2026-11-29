@@ -70,23 +70,23 @@
 
 ## Made in StencilCraft
 
-Explore two original, editable designs in the desktop app. Open either project to see how its shapes, colors and layers fit together, or make it your own.
+Explore two original designs created from blank documents using StencilCraft’s own editor tools. Both were saved and reopened as editable native projects.
 
 <table>
 <tr>
 <td width="50%" valign="top">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/stencilcraft-art-deco-rosette-dark.png">
-    <img src="docs/images/stencilcraft-art-deco-rosette-light.png" alt="StencilCraft displaying a layered Art Deco rosette in teal, jade, ivory and gold" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/stencilcraft-editor-rosette-dark.png">
+    <img src="docs/images/stencilcraft-editor-rosette-light.png" alt="StencilCraft displaying a layered Art Deco rosette in teal, jade, ivory and gold" width="100%">
   </picture>
-  <p align="center"><b>Art Deco rosette</b><br><sub>A geometric medallion organized into four color layers.<br><a href="examples/art-deco-rosette.stencilcraft">Open the project file</a></sub></p>
+  <p align="center"><b>Art Deco rosette</b><br><sub>A geometric medallion built from ellipses, stars and compound shapes.<br><a href="examples/editor-rosette.stencilcraft">Open the project file</a></sub></p>
 </td>
 <td width="50%" valign="top">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/stencilcraft-fresh-herbs-label-dark.png">
-    <img src="docs/images/stencilcraft-fresh-herbs-label-light.png" alt="StencilCraft displaying an illustrated green and gold Fresh Herbs label" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/stencilcraft-editor-herbs-label-dark.png">
+    <img src="docs/images/stencilcraft-editor-herbs-label-light.png" alt="StencilCraft displaying an illustrated green and gold Fresh Herbs label" width="100%">
   </picture>
-  <p align="center"><b>Fresh Herbs label</b><br><sub>A botanical label with bold lettering, leaf details and layered borders.<br><a href="examples/fresh-herbs-label.stencilcraft">Open the project file</a></sub></p>
+  <p align="center"><b>Fresh Herbs label</b><br><sub>A decorative label with editor-created lettering, leaf details and rounded borders.<br><a href="examples/editor-herbs-label.stencilcraft">Open the project file</a></sub></p>
 </td>
 </tr>
 </table>
