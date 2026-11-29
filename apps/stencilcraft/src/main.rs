@@ -843,6 +843,7 @@ pub enum TopMenuAction {
     ToggleHome,
     SaveDoc,
     SaveAsDoc,
+    SaveCopyDoc,
     ImportSvg,
     ImportImage,
     ExportSvg,
@@ -4219,6 +4220,7 @@ impl StencilApp {
                     self.save_to(path.to_string_lossy().into_owned());
                 }
             }
+            TopMenuAction::SaveCopyDoc => self.save_copy_dialog(),
             TopMenuAction::ImportSvg => {
                 if let Some(path) = rfd::FileDialog::new()
                     .add_filter("SVG", &["svg", "svgz"])
