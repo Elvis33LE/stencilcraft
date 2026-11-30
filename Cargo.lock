@@ -3111,13 +3111,13 @@ dependencies = [
 [[package]]
 name = "hayro"
 version = "0.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c4caa128ab87fd48ffb7490617cf93f77f606820dffbc9fd9ef6ab0ed077f56d"
+source = "git+https://github.com/storytold/craft-libs?rev=6778f5e590842323aeb78c80d48f77a3fdcd8ca2#6778f5e590842323aeb78c80d48f77a3fdcd8ca2"
 dependencies = [
  "bytemuck",
  "hayro-interpret",
  "image",
  "kurbo",
+ "log",
  "pic-scale",
  "vello_cpu 0.0.8",
 ]
