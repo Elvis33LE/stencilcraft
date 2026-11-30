@@ -318,13 +318,21 @@ mod tests {
                 .iter()
                 .any(|(key, label)| key == "Recent.stencilcraft" && label == key)
         );
+        // The shared rail resolves its labels through the registered command catalog, not
+        // through a label field on each RailTool. Check the real rail command references.
+        let catalog = crate::framework::tool_catalog(Lang::PSEUDO)
+            .expect("the shared tool command catalog registers");
         let tools = crate::build_tool_slots();
-        assert!(
-            tools
-                .iter()
-                .flat_map(|slot| &slot.tools)
-                .all(|tool| tool.label.contains('⟦'))
-        );
+        assert!(!tools.is_empty());
+        for tool in tools.iter().flat_map(|slot| &slot.tools) {
+            assert!(
+                catalog
+                    .defs()
+                    .iter()
+                    .any(|def| { def.command == tool.command && def.label.contains('⟦') }),
+                "a rail tool has no translated registered command"
+            );
+        }
 
         let mut document = new_doc::NewDocState::default();
         let mut saved = new_doc::Choice::default().recent();

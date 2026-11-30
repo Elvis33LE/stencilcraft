@@ -52,7 +52,7 @@ fn host_for(lang: Lang) -> Arc<Host> {
 
 /// The rail's existing tool table is also the source of command metadata. Register the
 /// labels/icons/chords with the command board without moving legacy key dispatch yet.
-fn tool_catalog(lang: Lang) -> Option<AppCatalog> {
+pub(crate) fn tool_catalog(lang: Lang) -> Option<AppCatalog> {
     static CACHED: Mutex<Option<(Lang, Option<AppCatalog>)>> = Mutex::new(None);
     let mut guard = CACHED
         .lock()
@@ -68,17 +68,18 @@ fn tool_catalog(lang: Lang) -> Option<AppCatalog> {
         .unwrap_or(0) as u64;
     let build = || -> Result<AppCatalog, String> {
         let mut defs = Vec::new();
-        for slot in crate::build_tool_slots() {
-            for tool in slot.tools {
-                let mut def = CommandDef::new(tool.id.command_id(), tool.label, Scope::app())
-                    .with_icon(tool.id.icon_name())
-                    .with_kind(CommandKind::Tool {
-                        group: Some("stencilcraft.editor".to_owned()),
-                    })
-                    .with_dispatch(Dispatch::App);
-                if let Some(shortcut) = tool.shortcut {
+        for (_, tools) in crate::TOOL_GROUPS {
+            for (tool, label, shortcut) in *tools {
+                let mut def =
+                    CommandDef::new(tool.command_id(), crate::i18n::t(label), Scope::app())
+                        .with_icon(tool.icon_name())
+                        .with_kind(CommandKind::Tool {
+                            group: Some("stencilcraft.editor".to_owned()),
+                        })
+                        .with_dispatch(Dispatch::App);
+                if let Some(shortcut) = shortcut {
                     // Preserve the old advertised shortcut. Its raw key handler remains the owner.
-                    let binding = Binding::parse(&shortcut).map_err(|e| e.to_string())?;
+                    let binding = Binding::parse(shortcut).map_err(|e| e.to_string())?;
                     def = def.with_default(binding);
                 }
                 defs.push(def);
