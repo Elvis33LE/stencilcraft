@@ -637,7 +637,7 @@ mod tests {
         ctx.enable_accesskit();
         crate::framework::install_headless(&ctx).unwrap();
         let frame = |app: &mut StencilApp, events: Vec<egui::Event>| {
-            ctx.run_ui(
+            let mut output = ctx.run_ui(
                 egui::RawInput {
                     screen_rect: Some(egui::Rect::from_min_size(
                         egui::Pos2::ZERO,
@@ -648,7 +648,9 @@ mod tests {
                     ..Default::default()
                 },
                 |ui| app.library_panel(ui),
-            )
+            );
+            output.textures_delta.clear();
+            output
         };
         let click = |app: &mut StencilApp, label: &str, role: egui::accesskit::Role| {
             for _ in 0..3 {
