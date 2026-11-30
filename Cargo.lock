@@ -7476,8 +7476,7 @@ dependencies = [
 [[package]]
 name = "vello_common"
 version = "0.0.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3361bff7f7d82c0c496b92048db83846691f0e844cc28dee92b1c824291b55ee"
+source = "git+https://github.com/storytold/craft-libs?rev=6778f5e590842323aeb78c80d48f77a3fdcd8ca2#6778f5e590842323aeb78c80d48f77a3fdcd8ca2"
 dependencies = [
  "bytemuck",
  "fearless_simd",
@@ -7526,8 +7525,7 @@ dependencies = [
 [[package]]
 name = "vello_cpu"
 version = "0.0.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6d8ded630e8316bb94a55881256506d1f3b9947b5f66db8a7d32ca7ba02decd0"
+source = "git+https://github.com/storytold/craft-libs?rev=6778f5e590842323aeb78c80d48f77a3fdcd8ca2#6778f5e590842323aeb78c80d48f77a3fdcd8ca2"
 dependencies = [
  "bytemuck",
  "glifo 0.1.1",
