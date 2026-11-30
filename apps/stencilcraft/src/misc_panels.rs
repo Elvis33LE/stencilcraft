@@ -1,7 +1,6 @@
 //! Edit › History, Edit › Preferences and Select › Save/Edit Selection panels.
 
 use craft_theme::TypeRole;
-use craft_ui::buttons::Button;
 use craft_ui::choice::{Checkbox, Segmented};
 use craft_ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
 use craft_ui::display::{Divider, Text};
