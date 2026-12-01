@@ -81,7 +81,7 @@ stencilcraft-ui-egui = { path = "crates/ui-egui" }
 stencilcraft-testkit = { path = "crates/testkit" }
 
 # Shipped code returns `Result`/`Option` instead of
-# panicking (see AGENTS.md › Robustness). Tests may unwrap (clippy.toml).
+# panicking (see AGENTS.md â€º Robustness). Tests may unwrap (clippy.toml).
 [workspace.lints.rust]
 unsafe_code = "deny"
 
@@ -104,8 +104,12 @@ opt-level = 2
 debug = false
 
 [profile.dev]
-opt-level = 1
+opt-level = 0
 debug = "line-tables-only"
+
+# Keep hot rasterization code at opt-level = 1 so pixel/tracing tests stay fast.
+[profile.dev.package.stencilcraft-raster]
+opt-level = 1
 
 [profile.release]
 lto = "thin"
