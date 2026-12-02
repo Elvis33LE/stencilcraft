@@ -81,7 +81,7 @@ stencilcraft-ui-egui = { path = "crates/ui-egui" }
 stencilcraft-testkit = { path = "crates/testkit" }
 
 # Shipped code returns `Result`/`Option` instead of
-# panicking (see AGENTS.md â€º Robustness). Tests may unwrap (clippy.toml).
+# panicking (see AGENTS.md › Robustness). Tests may unwrap (clippy.toml).
 [workspace.lints.rust]
 unsafe_code = "deny"
 
